@@ -1,0 +1,26 @@
+{
+    "servers": {
+        "TestFunc-local-server": {
+            "type": "http",
+            "url": "http://localhost:7071/runtime/webhooks/mcp"
+        },
+        "portfolio-mcp-function-app-remote-server": {
+            "type": "http",
+            "url": "https://portfolio-mcp-function-app-btazcwazf5apfkg2.eastus-01.azurewebsites.net/runtime/webhooks/mcp",
+            "headers": {
+                "x-functions-key": "${input:portfolio-mcp-function-appMcpHostKey}"
+            }
+        }
+    },
+    "inputs": [
+        {
+            "type": "command",
+            "id": "portfolio-mcp-function-appMcpHostKey",
+            "command": "azureFunctions.getMcpHostKey",
+            "args": {
+                "resourceId": "/subscriptions/c94d6fba-0d29-48cd-9cbb-1f115e688235/resourceGroups/portfoliomcpfunctionapp/providers/Microsoft.Web/sites/portfolio-mcp-function-app",
+                "projectType": "McpExtensionServer"
+            }
+        }
+    ]
+}
